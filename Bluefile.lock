@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "bluefile_b3": "b3:7f6a46a39fd0789333bf4d38511d4f40a9e29c275fa5662b2bef19bf4643e9ab",
+  "manifest": {
+    "schema": 1,
+    "name": "bidama-kousei",
+    "version": "0.1.0",
+    "needs": {},
+    "when": "anytime",
+    "sources": {},
+    "packages": [
+      "bidamas"
+    ],
+    "runs": {},
+    "tools": [],
+    "checks": {
+      "heni-mutations": {
+        "file": "gen/heni-gate.b",
+        "inputs": [
+          "bidamas",
+          "heni"
+        ]
+      }
+    },
+    "apps": {},
+    "catalog": "bidamas/CATALOG.md",
+    "coverage": "gen/test-beside.b"
+  },
+  "sources": {}
+}
