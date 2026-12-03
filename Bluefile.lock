@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "bluefile_b3": "b3:7f6a46a39fd0789333bf4d38511d4f40a9e29c275fa5662b2bef19bf4643e9ab",
+  "bluefile_b3": "b3:3f3886891b884511d779447aab844a124a7b32e2f34c1f599142b216705dc12d",
   "manifest": {
     "schema": 1,
     "name": "bidama-kousei",
@@ -19,7 +19,8 @@
         "inputs": [
           "bidamas",
           "heni"
-        ]
+        ],
+        "stage": "ci"
       }
     },
     "apps": {},
