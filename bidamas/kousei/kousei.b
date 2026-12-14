@@ -622,7 +622,7 @@ test "a dangling reference is refused alone, its target's siblings render, and w
     store_rules
   )
   assert r[:parts] == ["evidence", "arn:a", "mirror solo of 1"]
-  assert map(kyohi::why, r[:refusals]) ==
+  assert map(retsu::first, r[:refusals]) ==
     [
       "writers lost: no bucket nowhere",
       "writers late: no bucket gone",
