@@ -174,6 +174,11 @@ def refuse(fault, e, why)
   refusal(fault, "#{where(e)}: #{why}")
 end
 
+@doc """
+overlay: `base` with each field of `fields` laid over it: a field in both takes the value from `fields`, every other field keeps its own.
+
+    overlay({a: 1, b: 2}, {b: 3, c: 4}) #=> {a: 1, b: 3, c: 4}
+"""
 def overlay(base, fields)
   reduce((acc, p) -> assoc(acc, p[0], p[1]), base, map_entries(fields))
 end
@@ -652,4 +657,11 @@ test "the reference helpers each answer alone"
     [[], [[:unknown_entry, "writers lost: no bucket nowhere"]]]
   assert linked([rule], [b, lost])[:standing] == [b]
   assert reserved_marks([b]) == [[]]
+end
+
+test "overlay lays fields over a base: the top wins where both name a field, and both sides keep the rest"
+  assert overlay({a: 1, b: 2}, {b: 3, c: 4}) == {a: 1, b: 3, c: 4}
+  assert overlay({"k" => "v"}, {}) == {"k" => "v"}
+  assert overlay({}, {"k" => "v"}) == {"k" => "v"}
+  assert overlay({a: 1}, {a: nil})[:a].nil?
 end
